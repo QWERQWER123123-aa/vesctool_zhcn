@@ -47,6 +47,8 @@ PageWelcome::PageWelcome(QWidget *parent) :
     ui->wizardIMUButton->setIcon(Utility::getIcon("icons/imu_off.png"));
 
     layout()->setContentsMargins(0, 0, 0, 0);
+    // The QML root has no implicit width, so the splitter can allocate it zero space.
+    ui->splitter->setSizes({600, 400});
     mVesc = nullptr;
     ui->bgWidget->setPixmap(QPixmap("://res/bg.png"));
 

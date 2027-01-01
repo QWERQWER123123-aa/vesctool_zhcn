@@ -379,27 +379,34 @@ nix develop nix run nixpkgs#qtcreator
 ### Windows 构建
 
 推荐使用 **MSYS2** 配合 MinGW-w64：
+
 ```bash
-MSYS2 中安装依赖
+# MSYS2 中安装依赖
 pacman -S mingw-w64-x86_64-qt5 mingw-w64-x86_64-gcc mingw-w64-x86_64-make
 
-构建
-qmake -config release "CONFIG += release_win exclude_fw" mingw32-make -j8
-
+# 构建
+qmake -config release "CONFIG += release_win exclude_fw"
+mingw32-make -j8
 ```
-
-
-
 
 也可以使用 **Visual Studio**（MSVC）：
 
-```bash
-qmake -config release "CONFIG += release_win exclude_fw" nmake
-
+```bat
+qmake -config release "CONFIG += release_win exclude_fw"
+nmake
 ```
 
+#### Windows 打包（Qt 5 动态链接）
 
+在 Qt Creator 中选择 **Release** 构建，然后在项目根目录运行以下命令。第一个参数是编译出的 EXE，第二个参数是同一构建套件的 Qt `bin` 目录。若 `PATH` 中的 `windeployqt` 已匹配该套件，可省略第二个参数。
 
+```bat
+.\deploy_windows.cmd "..\build-vesc_tool-Desktop_Qt_5_14_2_MinGW_64_bit-Release\release\vesc_tool_7.01.exe" "C:\Qt\Qt5.14.2\5.14.2\mingw73_64\bin"
+```
+
+脚本会在 `build` 下生成独立目录和同名 ZIP，重复打包会自动追加序号。请完整解压 ZIP 后运行程序，保留 EXE 旁的子目录。
+
+欢迎页右侧的 `WelcomeQmlPanel.qml` 引用了 `qrc:/mobile` 中的组件。手动打包时，需为 `windeployqt` 同时指定 `--qmldir res\qml --qmldir mobile`，否则可能遗漏 Qt Quick 模块，导致右侧空白。
 
 ### macOS 构建
 
