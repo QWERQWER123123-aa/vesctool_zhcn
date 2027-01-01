@@ -41,6 +41,8 @@
 #include <QTranslator>
 #include <QLocale>
 #include <QDir>
+#include <QQmlEngine>
+#include <QJSEngine>
 
 #include "tcphub.h"
 
@@ -165,6 +167,14 @@ static void addFonts() {
     qApp->setFont(QFont("Roboto", 12));
 }
 
+static QObject *utility_singletontype_provider(QQmlEngine *engine, QJSEngine *scriptEngine)
+{
+    (void)engine;
+    (void)scriptEngine;
+
+    return new Utility();
+}
+
 int main(int argc, char *argv[])
 {
     // Settings
@@ -269,6 +279,11 @@ int main(int argc, char *argv[])
     qmlRegisterType<QMiniMp3>("Vedder.vesc.qminimp3", 1, 0, "QMiniMp3");
 #ifdef Q_OS_LINUX
     qmlRegisterType<SystemCommandExecutor>("Vedder.vesc.syscmd", 1, 0, "SysCmd");
+#endif
+
+#ifndef USE_MOBILE
+    qmlRegisterType<VescInterface>("Vedder.vesc.vescinterface", 1, 0, "VescInterface");
+    qmlRegisterSingletonType<Utility>("Vedder.vesc.utility", 1, 0, "Utility", utility_singletontype_provider);
 #endif
 
     qRegisterMetaType<VSerialInfo_t>();

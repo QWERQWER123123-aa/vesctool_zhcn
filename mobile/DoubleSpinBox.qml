@@ -19,8 +19,8 @@
 
 // Based on https://stackoverflow.com/questions/43406830/how-to-use-float-in-a-qml-spinbox
 
-import QtQuick 2.15
-import QtQuick.Controls 2.15
+import QtQuick 2.7
+import QtQuick.Controls 2.10
 
 Item {
     height: spinbox.implicitHeight

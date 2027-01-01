@@ -29,7 +29,6 @@ import "qrc:/mobile"
 
 Item {
     id: container
-    width: 100   
 
     // Full screen iPhone X workaround:
     property int notchLeft: 0
@@ -320,7 +319,7 @@ Item {
 
     Connections {
         target: VescIf
-        function onPortConnectedChanged() {
+        onPortConnectedChanged: {
             connScreen.opened = VescIf.isPortConnected() ? false : true
             connectButton.visible = !VescIf.isPortConnected()
         }
@@ -400,11 +399,11 @@ Item {
     Connections {
         target: VescIf
 
-        function onFwRxChanged(rx, limited) {
+        onFwRxChanged: {
             updateHwAppUi()
         }
 
-        function onQmlLoadDone() {
+        onQmlLoadDone: {
             if (VescIf.askQmlLoad()) {
                 qmlLoadDialog.open()
             } else {
